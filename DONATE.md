@@ -22,7 +22,7 @@ Email **jtnewtrong.rental@gmail.com** with the subject **“ITA Meet donation”
 
 ## After donating
 
-Send the payment receipt and the name you want recorded to **jtnewtrong.rental@gmail.com**. You will receive a written confirmation that can be kept with your deployment records.
+Send the payment receipt and the name you want recorded to **jerry1.tou@gmail.com** (PayPal) or **jtnewtrong.rental@gmail.com**. You will receive a written confirmation that can be kept with your deployment records.
 
 ## Notes
 
