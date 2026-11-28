@@ -147,6 +147,7 @@ export function LandingPage() {
       <footer className="landing-footer">
         <Logo />
         <span>© {new Date().getFullYear()} ITA Meet. A self-hosted meeting workspace.</span>
+        <a href="https://github.com/jtnewtrongrental-byte/ITAVIDEO/blob/main/DONATE.md" target="_blank" rel="noreferrer" style={{ color: '#5eead4', fontWeight: 700 }}>Donation-required license</a>
         <span className="row"><ShieldCheck size={13} /> Built for private rooms</span>
       </footer>
     </div>

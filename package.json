@@ -2,6 +2,7 @@
   "name": "ita-meet",
   "version": "1.0.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "description": "ITA Meet - advanced self-hosted video meeting platform",
   "workspaces": [
     "frontend",
