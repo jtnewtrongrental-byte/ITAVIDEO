@@ -29,32 +29,39 @@ try {
   $ErrorActionPreference = $previous
 }
 if ($createCode -ne 0) {
-  Write-Host '[warn] Could not register the logon task. The Startup shortcut is still installed.' -ForegroundColor Yellow
+  Write-Host '[warn] Could not register the logon task; the per-user Run key will handle sign-in.' -ForegroundColor Yellow
 } else {
   Write-Host "[ok] registered logon task: $taskName"
 }
 
 # Per-user Run key is the most reliable no-admin logon mechanism.
+$runInstalled = $false
 try {
   $runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
   New-Item -Path $runKey -Force | Out-Null
   New-ItemProperty -Path $runKey -Name 'ITAVIDEO' -Value $command -PropertyType String -Force | Out-Null
+  $runInstalled = $true
   Write-Host '[ok] installed per-user Run key'
 } catch {
   Write-Host '[warn] Could not install the per-user Run key.' -ForegroundColor Yellow
 }
 
-# Startup folder shortcut is the fallback if task registration is restricted.
+# Startup folder shortcut is only used if the Run key is unavailable.
 $startup = [Environment]::GetFolderPath('Startup')
 $startupShortcut = Join-Path $startup 'ITAVIDEO App Autostart.lnk'
-$shortcut = $wsh.CreateShortcut($startupShortcut)
-$shortcut.TargetPath = 'powershell.exe'
-$shortcut.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$startScript`" -Quiet$browserFlag"
-$shortcut.WorkingDirectory = $root
-$shortcut.WindowStyle = 7
-$shortcut.Description = 'Start ITA Meet Apache/MySQL, LiveKit, and the realtime service at logon.'
-$shortcut.Save()
-Write-Host '[ok] installed Startup shortcut'
+if ($runInstalled) {
+  if (Test-Path $startupShortcut) { Remove-Item $startupShortcut -Force }
+  Write-Host '[ok] Startup shortcut skipped; the Run key is active'
+} else {
+  $shortcut = $wsh.CreateShortcut($startupShortcut)
+  $shortcut.TargetPath = 'powershell.exe'
+  $shortcut.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$startScript`" -Quiet$browserFlag"
+  $shortcut.WorkingDirectory = $root
+  $shortcut.WindowStyle = 7
+  $shortcut.Description = 'Start ITA Meet Apache/MySQL, LiveKit, and the realtime service at logon.'
+  $shortcut.Save()
+  Write-Host '[ok] installed Startup shortcut'
+}
 
 # Desktop launcher: starts the stack and opens the app.
 $desktop = [Environment]::GetFolderPath('Desktop')

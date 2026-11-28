@@ -68,7 +68,7 @@ Media never flows through PHP or Node. PHP issues short-lived, room-scoped LiveK
 
 ## Requirements
 
-- Windows with XAMPP (Apache + MySQL/MariaDB) running.
+- Windows 10/11 with XAMPP (Apache + MySQL/MariaDB) running. If XAMPP is installed somewhere other than `C:\xampp`, set the user environment variable `XAMPP_HOME` to its folder.
 - PHP 8.2+ with `pdo_mysql`, `curl`, `gd`, `fileinfo`, `mbstring`, `openssl`.
 - Node.js 20.19+ with npm.
 - Google Chrome or Microsoft Edge recommended.
@@ -77,10 +77,63 @@ Media never flows through PHP or Node. PHP issues short-lived, room-scoped LiveK
 
 ---
 
-## First-time setup
+## One-click install and run (new PC / laptop)
+
+Copy the whole project folder to the new PC, or clone it from GitHub, then double-click:
+
+```text
+INSTALL-AND-RUN.bat
+```
+
+It will:
+
+1. Check for XAMPP 8.2, Node.js, PHP, and MySQL.
+2. Use **winget** to install XAMPP and Node.js automatically if they are missing (Windows 10/11; accept the UAC prompts).
+3. Start Apache and MySQL.
+4. Download and SHA-256 verify the LiveKit Windows binary.
+5. Generate `.env`, create the `itameet` database/user, schema, and admin account.
+6. Install npm dependencies and build the React app.
+7. Install Windows autostart and the **ITAVIDEO** desktop/Start Menu shortcut.
+8. Start the app and open http://localhost/ITAVIDEO.
+
+If winget is unavailable or the automatic install fails, install [XAMPP 8.2](https://www.apachefriends.org/download.html) and [Node.js 20.19+](https://nodejs.org/) manually, then run `INSTALL-AND-RUN.bat` again.
+
+`start.bat` uses the same bootstrap, so double-clicking it on a copied folder will install anything missing and then run the app.
+
+The generated `.env` is local to the PC and is never committed. If you copy an old `.env` that does not match the new PC's database, the bootstrap moves it to `.env.bak-*` and creates a new one. The new admin password is written to `storage\install-credentials.txt`.
+
+## Autostart at Windows sign-in
+
+After setup, ITA Meet starts automatically without opening VS Code:
+
+- Apache/MySQL are started through XAMPP if they are stopped.
+- LiveKit and the Node/Socket.IO service start silently.
+- The app is available at http://localhost/ITAVIDEO.
+- An **ITAVIDEO** shortcut is placed on the Desktop and Start Menu for opening it.
+- A per-user Windows **Run** key starts the stack at sign-in. A Startup-folder shortcut is used automatically if the Run key cannot be written.
+- No administrator rights are needed for the per-user autostart.
+
+Manage it:
+
+```powershell
+# Status
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\autostart-status.ps1
+
+# Install / repair
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-autostart.ps1
+
+# Disable autostart
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\uninstall-autostart.ps1
+```
+
+Or double-click `AUTOSTART-ON.bat` / `AUTOSTART-OFF.bat`.
+
+The autostart task opens no browser window; use the ITAVIDEO shortcut when you want the app in front of you.
+
+## First-time setup on this PC
 
 1. Start **Apache** and **MySQL** in the XAMPP control panel.
-2. Double-click **`setup.bat`**.
+2. Double-click **`INSTALL-AND-RUN.bat`**.
 
 `setup.bat` will:
 
