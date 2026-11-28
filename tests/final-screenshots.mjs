@@ -1,0 +1,23 @@
+import { chromium } from 'playwright';
+import { adminEmail, adminPassword } from './credentials.mjs';
+
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+const page = await context.newPage();
+await page.goto('http://localhost/ITAVIDEO/', { waitUntil: 'networkidle' });
+await page.screenshot({ path: 'storage/screenshots/final-landing.png', fullPage: true });
+await page.goto('http://localhost/ITAVIDEO/login', { waitUntil: 'networkidle' });
+await page.locator('#email').fill(adminEmail);
+await page.locator('#password').fill(adminPassword);
+await page.getByRole('button', { name: /sign in/i }).click();
+await page.waitForURL('**/dashboard');
+await page.waitForTimeout(1500);
+await page.screenshot({ path: 'storage/screenshots/final-dashboard.png', fullPage: true });
+await page.goto('http://localhost/ITAVIDEO/admin', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1200);
+await page.screenshot({ path: 'storage/screenshots/final-admin.png', fullPage: true });
+await page.goto('http://localhost/ITAVIDEO/settings', { waitUntil: 'networkidle' });
+await page.waitForTimeout(800);
+await page.screenshot({ path: 'storage/screenshots/final-settings.png', fullPage: true });
+console.log('screenshots done');
+await browser.close();

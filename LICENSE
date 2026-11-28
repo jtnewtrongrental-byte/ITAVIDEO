@@ -1,0 +1,51 @@
+# ITA Meet — Donation-Required Source-Available License (DRSL) v1.0
+
+Copyright (c) 2026 Jtnewtrong Rental (`jtnewtrongrental-byte`). All rights reserved.
+
+**This is not an OSI-approved open-source license.** This is a source-available license with a mandatory donation requirement.
+
+By cloning, downloading, copying, installing, deploying, modifying, or using this software, you agree to the terms below. If you do not agree, do not download or use the software.
+
+## 1. Free evaluation
+
+You may review the source code and evaluate the software for **14 calendar days** without a donation, solely to decide whether you want to use it.
+
+## 2. Donation required to use
+
+After the 14-day evaluation period, **continued use of any part of the software requires a donation** to the copyright holder:
+
+- **Personal / individual use:** minimum **USD 20** once.
+- **Commercial, organizational, government, NGO, or revenue-generating use:** minimum **USD 100** once per organization.
+- **Agency, reseller, SaaS, hosting, or client-deployment use:** minimum **USD 250** once per organization.
+
+Donation methods and current instructions are in [DONATE.md](DONATE.md). The copyright holder may update the minimum amounts and payment methods. A donation is not a subscription unless stated in writing.
+
+## 3. Redistribution
+
+You may redistribute the software only if:
+
+1. this license and `DONATE.md` are included unchanged;
+2. every recipient is clearly told that use requires a donation; and
+3. the redistribution is not presented as a different product with the donation requirement removed or hidden.
+
+You may not remove, obscure, or bypass the donation requirement, copyright notices, or license notices.
+
+## 4. Contributions
+
+By submitting a contribution, you grant the copyright holder a perpetual, worldwide, royalty-free right to use, modify, distribute, and relicense that contribution. Contributors must not submit code they do not have the right to contribute. Contributions are accepted under this same license.
+
+## 5. No warranty
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.
+
+## 6. Termination
+
+Your rights under this license terminate automatically if you use the software without the required donation, remove the license notices, or breach these terms. On termination, you must stop using and distributing the software.
+
+## 7. Contact
+
+Donation verification, invoices, commercial licensing, and permissions:
+
+**jtnewtrong.rental@gmail.com**
+
+GitHub: https://github.com/jtnewtrongrental-byte/ITAVIDEO

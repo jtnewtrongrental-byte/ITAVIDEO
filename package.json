@@ -1,0 +1,24 @@
+{
+  "name": "ita-meet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ITA Meet - advanced self-hosted video meeting platform",
+  "workspaces": [
+    "frontend",
+    "server"
+  ],
+  "scripts": {
+    "build": "npm run build -w frontend",
+    "typecheck": "npm run typecheck -w frontend",
+    "start:server": "npm run start -w server",
+    "dev:server": "npm run dev -w server",
+    "test:server": "npm test -w server",
+    "test:e2e": "node tests/meeting-smoke.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

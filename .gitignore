@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+server/node_modules/
+
+# Build output
+assets/*
+!assets/.gitkeep
+
+# Runtime and secrets
+.env
+server/livekit.yaml
+bin/livekit-server.exe
+bin/livekit.zip
+storage/uploads/*
+storage/recordings/*
+storage/logs/*
+storage/run/*
+storage/screenshots/
+!storage/uploads/.gitkeep
+!storage/recordings/.gitkeep
+!storage/logs/.gitkeep
+!storage/run/.gitkeep
+
+# Local install state
+storage/install-credentials.txt
+tests/.auth/
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.log

@@ -1,0 +1,31 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Never expose application source, runtime state, or downloaded binaries.
+  RewriteRule ^(src|server|database|scripts|tests|storage|bin|frontend)(/|$) - [F,L,NC]
+
+  # REST API front controller.
+  RewriteRule ^api(/.*)?$ api/index.php [L,QSA]
+
+  # Existing static files and directories win.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # React SPA fallback.
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(self), microphone=(self), display-capture=(self), fullscreen=(self), picture-in-picture=(self)"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+</IfModule>

@@ -1,0 +1,20 @@
+import { chromium } from 'playwright';
+import { adminEmail, adminPassword } from './credentials.mjs';
+
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+const page = await context.newPage();
+const errors = [];
+page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+page.on('pageerror', (error) => errors.push(error.message));
+await page.goto('http://localhost/ITAVIDEO/login', { waitUntil: 'networkidle' });
+await page.locator('#email').fill(adminEmail);
+await page.locator('#password').fill(adminPassword);
+await page.getByRole('button', { name: /sign in/i }).click();
+await page.waitForURL('**/dashboard');
+await page.goto('http://localhost/ITAVIDEO/admin', { waitUntil: 'networkidle' });
+await page.waitForTimeout(2000);
+await page.screenshot({ path: 'storage/screenshots/admin.png', fullPage: true });
+console.log('admin title:', await page.locator('h1').first().textContent());
+console.log('errors:', errors);
+await browser.close();
