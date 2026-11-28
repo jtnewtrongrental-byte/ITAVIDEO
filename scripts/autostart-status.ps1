@@ -19,3 +19,4 @@ foreach ($port in @(80, 3306, 3001, 7880)) {
   $open = [bool](Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue)
   Write-Host "Port $port : $(if ($open) { 'listening' } else { 'closed' })"
 }
+exit 0

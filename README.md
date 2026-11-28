@@ -209,9 +209,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). A CI workflow template is kept at `scrip
 ## Daily start / stop
 
 ```text
-start.bat      # starts XAMPP if needed, LiveKit + Node, opens the app
-stop.bat       # stops Node + LiveKit; leaves XAMPP running
-stop.bat -All  # also asks XAMPP to stop Apache/MySQL
+INSTALL-AND-RUN.bat  # first run: installs prerequisites, app, autostart, starts
+start.bat            # checks the install, starts XAMPP/LiveKit/Node, opens the app
+stop.bat             # stops Node + LiveKit; leaves XAMPP running
+stop.bat -All        # also asks XAMPP to stop Apache/MySQL
+AUTOSTART-ON.bat     # reinstall/repair Windows sign-in autostart
+AUTOSTART-OFF.bat    # disable sign-in autostart
 ```
 
 Logs:
@@ -379,13 +382,14 @@ If you do not agree to these terms, do not clone, deploy, or use the software. T
 
 ```text
 ITAVIDEO/
+├─ INSTALL-AND-RUN.bat, start.bat, stop.bat, AUTOSTART-ON.bat, AUTOSTART-OFF.bat
 ├─ .htaccess, index.php, manifest.php, sw.js
 ├─ api/index.php                 # REST front controller
 ├─ src/                          # PHP support, services, controllers
 ├─ frontend/src/                 # React pages, components, hooks, stores
 ├─ server/src/                   # Socket.IO + LiveKit webhook/moderation
 ├─ database/schema.sql
-├─ scripts/                      # setup, start, stop, healthcheck, icons, install
+├─ scripts/                      # bootstrap, setup, start, stop, autostart, healthcheck, icons
 ├─ tests/                        # browser smoke tests
 ├─ storage/                      # uploads, recordings, logs, run state
 ├─ assets/                       # generated Vite bundle
