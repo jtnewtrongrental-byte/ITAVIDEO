@@ -18,6 +18,25 @@ function Write-Log([string]$Message) {
   if (-not $Quiet) { Write-Host $line }
 }
 
+# External git writes progress to stderr even on success. Keep that from becoming a
+# terminating PowerShell error while still exposing the exit code and combined output.
+function Invoke-Git {
+  param([Parameter(ValueFromRemainingArguments = $true)][string[]]$GitArgs)
+  $previous = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try {
+    $raw = & git @GitArgs 2>&1
+    $code = $LASTEXITCODE
+  } finally {
+    $ErrorActionPreference = $previous
+  }
+  $text = @()
+  foreach ($item in @($raw)) {
+    if ($null -ne $item) { $text += ([string]$item) }
+  }
+  return [pscustomobject]@{ Code = [int]$code; Output = $text }
+}
+
 $lock = $null
 try {
   $lock = [System.IO.File]::Open($lockFile, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
@@ -28,20 +47,22 @@ try {
 
 try {
   if (-not (Test-Path (Join-Path $root '.git'))) { throw 'This folder is not a Git repository.' }
-  $remote = & git remote get-url origin 2>$null
-  if (-not $remote) { throw 'Git remote "origin" is not configured.' }
-  $branch = (& git branch --show-current).Trim()
+  $remote = Invoke-Git remote get-url origin
+  if ($remote.Code -ne 0 -or -not ($remote.Output -join '')) { throw 'Git remote "origin" is not configured.' }
+  $branchResult = Invoke-Git branch --show-current
+  $branch = ($branchResult.Output -join '').Trim()
   if ([string]::IsNullOrWhiteSpace($branch)) { throw 'The repository has no checked-out branch.' }
   if ($branch -ne 'main') { throw "Auto-sync expects branch main, but the current branch is $branch." }
 
   Write-Log 'fetching origin/main'
-  $fetch = & git fetch origin --prune 2>&1
-  if ($LASTEXITCODE -ne 0) { throw ("git fetch failed: " + ($fetch -join ' ')) }
+  $fetch = Invoke-Git fetch origin --prune
+  if ($fetch.Code -ne 0) { throw ("git fetch failed: " + ($fetch.Output -join ' ')) }
 
-  $status = & git status --porcelain
-  if ($status) {
-    & git add -A
-    $staged = @(& git diff --cached --name-only)
+  $status = Invoke-Git status --porcelain
+  if ($status.Output.Count -gt 0) {
+    $add = Invoke-Git add -A
+    if ($add.Code -ne 0) { throw ("git add failed: " + ($add.Output -join ' ')) }
+    $staged = (Invoke-Git diff --cached --name-only).Output
     $protected = @(
       '(^|/)\.env$',
       '(^|/)server/livekit\.yaml$',
@@ -60,29 +81,33 @@ try {
       }
     }
     if ($bad.Count -gt 0) {
-      & git reset | Out-Null
+      Invoke-Git reset | Out-Null
       throw ("Refusing to commit protected paths: " + ($bad -join ', '))
     }
     $message = 'Auto-sync: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
-    $commit = & git commit -m $message 2>&1
-    if ($LASTEXITCODE -ne 0) { throw ("git commit failed: " + ($commit -join ' ')) }
+    $commit = Invoke-Git commit -m $message
+    if ($commit.Code -ne 0) { throw ("git commit failed: " + ($commit.Output -join ' ')) }
     Write-Log "committed local changes: $message"
   }
 
   if (-not $NoPull) {
-    $pull = & git pull --rebase --autostash origin main 2>&1
-    if ($LASTEXITCODE -ne 0) {
-      & git rebase --abort 2>$null | Out-Null
-      throw ("git pull --rebase failed (local commit kept, nothing pushed): " + ($pull -join ' '))
+    $pull = Invoke-Git pull --rebase --autostash origin main
+    if ($pull.Code -ne 0) {
+      Invoke-Git rebase --abort | Out-Null
+      throw ("git pull --rebase failed (local commit kept, nothing pushed): " + ($pull.Output -join ' '))
     }
     Write-Log 'pulled contributor updates from origin/main'
   }
 
-  $ahead = [int]((& git rev-list --count 'origin/main..HEAD').Trim())
+  $aheadResult = Invoke-Git rev-list --count 'origin/main..HEAD'
+  $ahead = 0
+  if ($aheadResult.Code -eq 0 -and $aheadResult.Output.Count -gt 0) {
+    [int]::TryParse(($aheadResult.Output -join '').Trim(), [ref]$ahead) | Out-Null
+  }
   if ($ahead -gt 0) {
     Write-Log "pushing $ahead local commit(s) to origin/main"
-    $push = & git push origin main 2>&1
-    if ($LASTEXITCODE -ne 0) { throw ("git push failed: " + ($push -join ' ')) }
+    $push = Invoke-Git push origin main
+    if ($push.Code -ne 0) { throw ("git push failed: " + ($push.Output -join ' ')) }
     Write-Log 'push complete'
   } else {
     Write-Log 'already up to date; nothing to push'
