@@ -32,3 +32,5 @@ tests/.auth/
 Thumbs.db
 desktop.ini
 *.log
+storage/*-test/
+
