@@ -35,7 +35,7 @@ It is designed as a Zoom/Meet-class product with deliberate extras: host-control
 - Background blur using LiveKit track processors.
 
 ### Meeting intelligence
-- On-device report built from opt-in captions, chat, polls, Q&A, and attendance — no audio sent to an external AI service.
+- On-device report built from opt-in captions, chat, polls, Q&A, and attendance — no audio sent to an external AI service. Transcript-based sections need participants to enable captions; attendance and interaction metrics work without them.
 - Summary, key themes, decisions, action items, open questions, talk-time balance, sentiment, and a 0–100 engagement pulse.
 - Live **Pulse** panel for hosts with room-pulse, talk time, actions, questions, and themes.
 - Full intelligence report with conversation timeline, Markdown export, copy-summary, and mail-outbox delivery.
