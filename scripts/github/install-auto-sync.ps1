@@ -31,7 +31,7 @@ $hook = @'
 blocked=""
 for f in $(git diff --cached --name-only --diff-filter=ACM); do
   case "$f" in
-    .env|*/.env|server/livekit.yaml|*/server/livekit.yaml|storage/install-credentials.txt|*/storage/install-credentials.txt|bin/livekit-server.exe|*/bin/livekit-server.exe)
+    .env|*/.env|.env.bak-*|*/.env.bak-*|server/livekit.yaml|*/server/livekit.yaml|storage/install-credentials.txt|*/storage/install-credentials.txt|bin/livekit-server.exe|*/bin/livekit-server.exe)
       blocked="$blocked $f" ;;
     node_modules/*|*/node_modules/*|assets/*|*/assets/*|storage/logs/*|*/storage/logs/*|storage/screenshots/*|*/storage/screenshots/*|storage/uploads/*|*/storage/uploads/*|storage/recordings/*|*/storage/recordings/*)
       blocked="$blocked $f" ;;

@@ -34,3 +34,5 @@ desktop.ini
 *.log
 storage/*-test/
 
+.env.bak-*
+

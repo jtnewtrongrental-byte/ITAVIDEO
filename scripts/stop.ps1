@@ -23,8 +23,10 @@ Stop-Managed 'realtime' 'node'
 Stop-Managed 'livekit' 'livekit'
 
 if ($All) {
-  if (Test-Path 'C:\xampp\xampp_stop.exe') {
-    Start-Process -FilePath 'C:\xampp\xampp_stop.exe' -WindowStyle Hidden
+  $xampp = if ($env:XAMPP_HOME) { $env:XAMPP_HOME } else { 'C:\xampp' }
+  $stopper = Join-Path $xampp 'xampp_stop.exe'
+  if (Test-Path $stopper) {
+    Start-Process -FilePath $stopper -WindowStyle Hidden
     Write-Host '[ok] asked XAMPP to stop Apache and MySQL'
   }
 }

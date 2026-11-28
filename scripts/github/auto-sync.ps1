@@ -64,7 +64,7 @@ try {
     if ($add.Code -ne 0) { throw ("git add failed: " + ($add.Output -join ' ')) }
     $staged = (Invoke-Git diff --cached --name-only).Output
     $protected = @(
-      '(^|/)\.env$',
+      '(^|/)\.env(\.bak-.*)?$',
       '(^|/)server/livekit\.yaml$',
       '(^|/)storage/install-credentials\.txt$',
       '(^|/)bin/livekit-server\.exe$',
