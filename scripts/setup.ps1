@@ -1,6 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
+Write-Host 'ITA Meet is source-available and donation-required. See LICENSE and DONATE.md.' -ForegroundColor Yellow
 function Write-Step($text) { Write-Host "`n== $text ==" -ForegroundColor Cyan }
 function Assert-Command($name, $hint) {
   if (-not (Get-Command $name -ErrorAction SilentlyContinue)) { throw "$name was not found. $hint" }
