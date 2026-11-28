@@ -15,9 +15,6 @@ ITA Meet is **source-available**, not free for unlimited use. Downloading or usi
 ### PayPal
 [Donate via PayPal](https://www.paypal.com/donate/?business=jtnewtrong.rental@gmail.com&item_name=ITA%20Meet%20license%20donation)
 
-### GitHub Sponsors
-[Sponsor jtnewtrongrental-byte](https://github.com/sponsors/jtnewtrongrental-byte)
-
 ### Bank transfer / Wise / local transfer
 Email **jtnewtrong.rental@gmail.com** with the subject **“ITA Meet donation”** and you will receive transfer details.
 

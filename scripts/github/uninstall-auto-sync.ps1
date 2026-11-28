@@ -7,4 +7,10 @@ if ($task) {
 } else {
   Write-Host "[info] scheduled task not found: $taskName"
 }
+$startup = [Environment]::GetFolderPath('Startup')
+$shortcutPath = Join-Path $startup 'ITAVIDEO GitHub Auto Sync.lnk'
+if (Test-Path $shortcutPath) {
+  Remove-Item $shortcutPath -Force
+  Write-Host '[ok] removed logon startup shortcut'
+}
 Write-Host 'The pre-commit secret guard in .git/hooks/pre-commit was left in place.'

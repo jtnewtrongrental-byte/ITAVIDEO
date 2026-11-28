@@ -66,6 +66,24 @@ try {
   Write-Host "[ok] registered scheduled task with schtasks: $taskName"
 }
 
+# Also run once at logon without needing an elevated task. This is a per-user
+# Startup shortcut, so it works even when ScheduledTasks registration is limited.
+try {
+  $startup = [Environment]::GetFolderPath('Startup')
+  $shortcutPath = Join-Path $startup 'ITAVIDEO GitHub Auto Sync.lnk'
+  $wsh = New-Object -ComObject WScript.Shell
+  $shortcut = $wsh.CreateShortcut($shortcutPath)
+  $shortcut.TargetPath = 'powershell.exe'
+  $shortcut.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$syncScript`" -Quiet"
+  $shortcut.WorkingDirectory = $root
+  $shortcut.WindowStyle = 7
+  $shortcut.Description = 'Push local ITAVIDEO changes and pull contributor updates.'
+  $shortcut.Save()
+  Write-Host '[ok] installed logon startup shortcut'
+} catch {
+  Write-Host '[warn] could not create the logon startup shortcut.' -ForegroundColor Yellow
+}
+
 Write-Host ''
 Write-Host 'Auto-sync installed.'
 Write-Host 'Remote: https://github.com/jtnewtrongrental-byte/ITAVIDEO'

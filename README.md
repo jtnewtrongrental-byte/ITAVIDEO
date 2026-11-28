@@ -149,7 +149,7 @@ If a rebase conflicts, the auto-sync stops and keeps your local commit. Resolve 
 
 ### Contributors
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Pull requests run the GitHub Actions workflow in `.github/workflows/ci.yml` (typecheck, Node/PHP tests, build).
+See [CONTRIBUTING.md](CONTRIBUTING.md). A CI workflow template is kept at `scripts/github/ci.yml.example`. GitHub Actions is not currently enabled because the repository owner's GitHub account has a billing lock; run the local checks in CONTRIBUTING until that is resolved.
 
 ---
 
@@ -304,7 +304,7 @@ ITA Meet is licensed under the **ITA Meet Donation-Required Source-Available Lic
 - Agency/reseller/SaaS/hosting/client deployment: minimum **USD 250** donation per organization.
 - Redistribution must keep `LICENSE` and `DONATE.md` and make the donation requirement clear.
 
-Donate: [DONATE.md](DONATE.md) · PayPal donate link · GitHub Sponsors · bank/Wise details by email.
+Donate: [DONATE.md](DONATE.md) · PayPal donate link · bank/Wise details by email.
 
 If you do not agree to these terms, do not clone, deploy, or use the software. This is a source-available license, not an OSI open-source license.
 
