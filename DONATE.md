@@ -13,7 +13,9 @@ ITA Meet is **source-available**, not free for unlimited use. Downloading or usi
 ## Donation methods
 
 ### PayPal
-[Donate via PayPal](https://www.paypal.com/donate/?business=jtnewtrong.rental@gmail.com&item_name=ITA%20Meet%20license%20donation)
+[Donate via PayPal](https://www.paypal.com/donate/?business=jerry1.tou%40gmail.com&item_name=ITA%20Meet%20license%20donation)
+
+PayPal account: **jerry1.tou@gmail.com**
 
 ### Bank transfer / Wise / local transfer
 Email **jtnewtrong.rental@gmail.com** with the subject **“ITA Meet donation”** and you will receive transfer details.

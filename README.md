@@ -360,7 +360,7 @@ ITA Meet is licensed under the **ITA Meet Donation-Required Source-Available Lic
 - Agency/reseller/SaaS/hosting/client deployment: minimum **USD 250** donation per organization.
 - Redistribution must keep `LICENSE` and `DONATE.md` and make the donation requirement clear.
 
-Donate: [DONATE.md](DONATE.md) · [PayPal](https://www.paypal.com/donate/?business=jtnewtrong.rental@gmail.com&item_name=ITA%20Meet%20license%20donation) · bank/Wise details by email.
+Donate: [DONATE.md](DONATE.md) · [PayPal](https://www.paypal.com/donate/?business=jerry1.tou%40gmail.com&item_name=ITA%20Meet%20license%20donation) · bank/Wise details by email.
 
 If you do not agree to these terms, do not clone, deploy, or use the software. This is a source-available license, not an OSI open-source license.
 
