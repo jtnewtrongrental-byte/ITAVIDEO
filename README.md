@@ -128,7 +128,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\uninstall-autostart.
 
 Or double-click `AUTOSTART-ON.bat` / `AUTOSTART-OFF.bat`.
 
-The autostart task opens no browser window; use the ITAVIDEO shortcut when you want the app in front of you.
+The autostart task opens no browser window; use the ITAVIDEO shortcut when you want the app in front of you. No VS Code, terminal, or Git Bash needs to be open — the Windows Run key launches everything silently.
 
 ## First-time setup on this PC
 
