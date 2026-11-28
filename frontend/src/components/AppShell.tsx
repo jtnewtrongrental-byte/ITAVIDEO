@@ -1,4 +1,4 @@
-import { LogOut, LayoutDashboard, Shield, Video, Settings, HardDrive, HelpCircle } from 'lucide-react';
+import { LogOut, LayoutDashboard, Shield, Video, Settings, HardDrive, HelpCircle, Search } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../stores/auth';
@@ -67,7 +67,12 @@ export function AppShell({ title, children, actions }: ShellProps) {
       <main className="app-main">
         <header className="topbar">
           <h1>{title}</h1>
-          <div className="topbar-actions">{actions}</div>
+          <div className="topbar-actions">
+            <button type="button" className="command-trigger" onClick={() => window.dispatchEvent(new Event('itameet:command'))} aria-label="Open quick actions">
+              <Search size={14} /><span>Quick actions</span><kbd>Ctrl K</kbd>
+            </button>
+            {actions}
+          </div>
         </header>
         <div className="content">{children}</div>
       </main>

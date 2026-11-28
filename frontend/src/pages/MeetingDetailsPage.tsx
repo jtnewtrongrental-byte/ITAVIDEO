@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, CalendarPlus, Clock3, Download, FileText, Play, Users, Video } from 'lucide-react';
+import { ArrowLeft, BrainCircuit, CalendarPlus, Clock3, Download, FileText, Play, Users, Video } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
 import { EmptyState } from '../components/EmptyState';
 import { Modal } from '../components/Modal';
@@ -61,7 +61,7 @@ export function MeetingDetailsPage() {
   return (
     <AppShell
       title="Meeting details"
-      actions={<><button type="button" className="btn btn-ghost btn-sm" onClick={() => navigate(-1)}><ArrowLeft size={13} /> Back</button>{meeting.is_host && !['ended', 'cancelled'].includes(meeting.status) && <Link className="btn btn-primary btn-sm" to={`/meeting/${meeting.code}`}><Video size={13} /> {meeting.status === 'live' ? 'Open room' : 'Join room'}</Link>}</>}
+      actions={<><button type="button" className="btn btn-ghost btn-sm" onClick={() => navigate(-1)}><ArrowLeft size={13} /> Back</button>{(meeting.is_host || user?.role === 'admin') && <Link className="btn btn-soft btn-sm" to={`/meetings/${meeting.id}/intelligence`}><BrainCircuit size={13} /> Intelligence</Link>}{meeting.is_host && !['ended', 'cancelled'].includes(meeting.status) && <Link className="btn btn-primary btn-sm" to={`/meeting/${meeting.code}`}><Video size={13} /> {meeting.status === 'live' ? 'Open room' : 'Join room'}</Link>}</>}
     >
       {error && <div className="auth-alert">{error}</div>}
       <section className="card" style={{ padding: 24, marginBottom: 16 }}>

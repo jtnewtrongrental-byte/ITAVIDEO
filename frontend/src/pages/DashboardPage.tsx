@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { CalendarPlus, Clipboard, Clock3, Copy, ExternalLink, Plus, Radio, Users, Video } from 'lucide-react';
+import { ArrowRight, BrainCircuit, CalendarPlus, Clipboard, Clock3, Copy, ExternalLink, Plus, Radio, Users, Video } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
 import { EmptyState } from '../components/EmptyState';
 import { Modal } from '../components/Modal';
 import { api, ApiError } from '../lib/api';
-import { copyText, formatDateTime, joinUrl, relativeTime } from '../lib/format';
+import { copyText, formatDateTime, formatDuration, joinUrl, relativeTime } from '../lib/format';
 import { useAuthStore } from '../stores/auth';
 import { useToastStore } from '../stores/toast';
-import type { Meeting, MeetingListItem } from '../types';
+import type { Meeting, MeetingInsights, MeetingListItem } from '../types';
 
 interface MeetingList {
   upcoming: MeetingListItem[];
@@ -28,6 +28,7 @@ export function DashboardPage() {
   const [searchParams] = useSearchParams();
   const toast = useToastStore();
   const [data, setData] = useState<MeetingList>({ upcoming: [], past: [] });
+  const [latestIntel, setLatestIntel] = useState<MeetingInsights | null>(null);
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
   const [scheduleOpen, setScheduleOpen] = useState(false);
@@ -43,6 +44,10 @@ export function DashboardPage() {
     try {
       const result = await api<MeetingList>('/meetings');
       setData(result);
+      const hostPast = result.past.find((item) => item.is_host);
+      if (hostPast) {
+        api<MeetingInsights>(`/meetings/${hostPast.id}/insights`).then(setLatestIntel).catch(() => setLatestIntel(null));
+      }
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : 'Could not load meetings.');
     } finally {
@@ -123,6 +128,20 @@ export function DashboardPage() {
         </aside>
       </div>
 
+      {latestIntel && (
+        <Link className="intel-teaser" to={`/meetings/${latestIntel.meeting.id}/intelligence`}>
+          <div className="intel-teaser-icon"><BrainCircuit size={20} /></div>
+          <div className="intel-teaser-copy">
+            <span>ITA intelligence · latest report</span>
+            <h3>{latestIntel.meeting.title}</h3>
+            <p>{latestIntel.summary}</p>
+            <div className="intel-teaser-meta"><strong>{latestIntel.action_items.length}</strong> action item{latestIntel.action_items.length === 1 ? '' : 's'} <i /> <strong>{latestIntel.decisions.length}</strong> decision{latestIntel.decisions.length === 1 ? '' : 's'} <i /> <strong>{formatDuration(latestIntel.stats.duration_sec)}</strong> captured</div>
+          </div>
+          <div className="intel-teaser-score" style={{ background: `radial-gradient(circle at center, #f0fdfa 56%, transparent 58%), conic-gradient(#14b8a6 ${latestIntel.stats.engagement * 3.6}deg, #dbe6ef 0deg)` }}><strong>{latestIntel.stats.engagement}</strong><span>pulse</span></div>
+          <ArrowRight size={18} className="intel-teaser-arrow" />
+        </Link>
+      )}
+
       <div className="section-head-row">
         <h3>Meetings</h3>
         <div className="tabs" style={{ margin: 0, border: 0 }}>
@@ -158,6 +177,7 @@ export function DashboardPage() {
                   )}
                   <button type="button" className="btn btn-ghost btn-sm" onClick={() => void copyInvite(meeting)}><Copy size={13} /> Copy link</button>
                   <Link className="btn btn-ghost btn-sm" to={`/meetings/${meeting.id}`}><Clipboard size={13} /> Details</Link>
+                  {meeting.is_host && <Link className="btn btn-ghost btn-sm" to={`/meetings/${meeting.id}/intelligence`}><BrainCircuit size={13} /> Insights</Link>}
                   <a className="btn btn-ghost btn-sm" href={`${import.meta.env.BASE_URL.replace(/\/assets\/$/, '')}/api/meetings/${meeting.id}/ics`} target="_blank" rel="noreferrer"><ExternalLink size={13} /> ICS</a>
                 </div>
               </article>
@@ -177,7 +197,7 @@ export function DashboardPage() {
                   <td>{meeting.host_name}</td>
                   <td>{formatDateTime(meeting.start_at, timezone)}</td>
                   <td><span className="status-dot ended" />{meeting.status}</td>
-                  <td style={{ textAlign: 'right' }}><button type="button" className="btn btn-ghost btn-sm" onClick={() => void copyInvite(meeting)}><Copy size={12} /> Link</button></td>
+                  <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}><button type="button" className="btn btn-ghost btn-sm" onClick={() => void copyInvite(meeting)}><Copy size={12} /> Link</button>{meeting.is_host && <Link className="btn btn-ghost btn-sm" to={`/meetings/${meeting.id}/intelligence`}><BrainCircuit size={12} /> Insights</Link>}</td>
                 </tr>
               ))}
             </tbody>

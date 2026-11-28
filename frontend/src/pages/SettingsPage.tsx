@@ -8,6 +8,7 @@ import { useToastStore } from '../stores/toast';
 import type { User } from '../types';
 
 const shortcuts = [
+  ['Ctrl K', 'Open quick actions'],
   ['M', 'Mute or unmute microphone'],
   ['V', 'Turn camera on or off'],
   ['S', 'Start or stop screen share'],

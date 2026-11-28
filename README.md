@@ -34,6 +34,14 @@ It is designed as a Zoom/Meet-class product with deliberate extras: host-control
 - Experimental live captions using the browser speech service, with transcript export.
 - Background blur using LiveKit track processors.
 
+### Meeting intelligence
+- On-device report built from opt-in captions, chat, polls, Q&A, and attendance — no audio sent to an external AI service.
+- Summary, key themes, decisions, action items, open questions, talk-time balance, sentiment, and a 0–100 engagement pulse.
+- Live **Pulse** panel for hosts with room-pulse, talk time, actions, questions, and themes.
+- Full intelligence report with conversation timeline, Markdown export, copy-summary, and mail-outbox delivery.
+- Global **Command palette** (`Ctrl + K` / `Cmd + K`) for instant navigation and meeting actions.
+- The landing page includes an interactive intelligence showcase; the dashboard surfaces the latest report.
+
 ### Platform
 - Argon2id accounts, sessions, CSRF protection, rate limits, audit log.
 - Admin console: overview chart, users, meetings, force-end, live rooms, recordings, settings, feature flags, audit log, mail outbox.
@@ -248,7 +256,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\healthcheck.ps1
 4. Join chat, vote, ask questions, draw, and react.
 
 ### Keyboard shortcuts
-`M` mute · `V` camera · `S` screen share · `C` chat · `P` people · `H` hand · `W` whiteboard · `F` fullscreen · `Esc` close panels.
+`Ctrl + K` quick actions · `M` mute · `V` camera · `S` screen share · `C` chat · `P` people · `H` hand · `W` whiteboard · `F` fullscreen · `Esc` close panels.
 
 ---
 
@@ -372,7 +380,7 @@ If you do not agree to these terms, do not clone, deploy, or use the software. T
 - Server-side Egress/MP4 recording is not used on Windows. Recording runs in the host's browser; if the host closes the tab, recording stops.
 - Live captions depend on the browser speech service, are opt-in, and are experimental. They work best in Chrome/Edge.
 - Background blur depends on browser support for `Insertable Streams`/track processors.
-- No SIP/phone dial-in, RTMP livestreaming, SSO, billing, or AI summaries.
+- No SIP/phone dial-in, RTMP livestreaming, SSO, or billing. Meeting intelligence is local heuristic analysis, not an external LLM, so there is no per-token AI cost and no audio upload.
 - Email is disabled by default because no SMTP is configured; reset/invite links appear in the admin mail outbox and as copyable links.
 - Scale depends on the host machine and bandwidth. LiveKit is an SFU, but this single-node Windows setup is not a Zoom-scale deployment.
 

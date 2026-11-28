@@ -148,6 +148,39 @@ export interface AttendanceRow {
   sessions: number;
 }
 
+export interface IntelligenceItem {
+  text: string;
+  speaker: string;
+  at_ms: number;
+}
+
+export interface MeetingInsights {
+  meeting: Meeting;
+  generated_at: string;
+  transcript_available: boolean;
+  confidence: 'low' | 'medium' | 'high';
+  summary: string;
+  stats: {
+    captions: number;
+    words: number;
+    speakers: number;
+    duration_sec: number;
+    chat_messages: number;
+    polls: number;
+    questions: number;
+    sentiment: number;
+    engagement: number;
+  };
+  talk_time: Array<{ name: string; seconds: number; percent: number }>;
+  topics: Array<{ term: string; count: number }>;
+  action_items: IntelligenceItem[];
+  decisions: IntelligenceItem[];
+  questions: IntelligenceItem[];
+  signals: Array<{ tone: 'good' | 'warn' | 'info'; title: string; detail: string }>;
+  timeline: Array<{ at_sec: number; speaker: string; text: string }>;
+  attendance: Array<{ name: string; role: string; status: string; seconds: number }>;
+}
+
 export interface PrejoinData {
   meeting: Meeting;
   my_participant: Participant | null;

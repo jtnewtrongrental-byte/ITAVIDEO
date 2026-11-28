@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   isTrackReference,
   useConnectionState,
@@ -13,10 +14,11 @@ import {
 import { ConnectionState, RoomEvent, Track, type Participant } from 'livekit-client';
 import type { Socket } from 'socket.io-client';
 import {
-  ArrowLeft, BarChart3, Check, ChevronLeft, ChevronRight, CircleHelp, Clipboard, Clock3,
-  Copy, FileText, Hand, Lock, MessageSquare, Mic, Mic2,
+  ArrowLeft, BarChart3, Check, CheckCircle2, ChevronLeft, ChevronRight, CircleHelp, Clipboard, Clock3,
+  Copy, FileText, Hand, HelpCircle, Lock, MessageSquare, Mic, Mic2,
   MonitorUp, PenLine, PhoneOff, Pin, PieChart as PollIcon, Send, Settings, ShieldCheck,
   UserMinus, Users, Video, VideoOff, X, SmilePlus, Captions, Maximize2, Minimize2,
+  BrainCircuit, Gauge, Lightbulb, Sparkles,
 } from 'lucide-react';
 import { api, ApiError } from '../lib/api';
 import { boot } from '../lib/config';
@@ -28,7 +30,7 @@ import { useMeetingRecorder } from '../hooks/useMeetingRecorder';
 import { Avatar } from './EmptyState';
 import { Modal } from './Modal';
 import { Whiteboard, type WhiteboardStroke } from './Whiteboard';
-import type { ChatMessage, LobbyGuest, Meeting, Participant as DbParticipant, Poll, Question, RealtimeToken, RoomToken } from '../types';
+import type { ChatMessage, LobbyGuest, Meeting, MeetingInsights, Participant as DbParticipant, Poll, Question, RealtimeToken, RoomToken } from '../types';
 import type { MediaPreferences } from '../hooks/useMediaPreview';
 
 interface RoomUIProps {
@@ -41,7 +43,7 @@ interface RoomUIProps {
   onBreakoutChange: (info: { label: string; ends_at: string } | null) => void;
 }
 
-type Panel = 'chat' | 'people' | 'polls' | 'qa' | null;
+type Panel = 'chat' | 'people' | 'polls' | 'qa' | 'pulse' | null;
 
 function emitAck<T = any>(socket: Socket, event: string, payload: unknown = {}): Promise<T> {
   return new Promise((resolve, reject) => {
@@ -74,6 +76,7 @@ export function RoomUI({ roomToken, realtime, prefs, onLeave, onSwitchMedia, bre
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [polls, setPolls] = useState<Poll[]>([]);
   const [questions, setQuestions] = useState<Question[]>([]);
+  const [insights, setInsights] = useState<MeetingInsights | null>(null);
   const [lobby, setLobby] = useState<LobbyGuest[]>([]);
   const [roster, setRoster] = useState<DbParticipant[]>([]);
   const [reactions, setReactions] = useState<Array<{ id: string; emoji: string; name: string; left: number }>>([]);
@@ -286,6 +289,22 @@ export function RoomUI({ roomToken, realtime, prefs, onLeave, onSwitchMedia, bre
     if (panel === 'people' && isModerator) {
       api<{ waiting: LobbyGuest[] }>(`/meetings/${meeting.id}/lobby`).then((data) => setLobby(data.waiting || [])).catch(() => {});
     }
+  }, [panel, isModerator, meeting.id]);
+
+  useEffect(() => {
+    if (panel !== 'pulse' || !isModerator) return;
+    let active = true;
+    const load = () => {
+      api<MeetingInsights>(`/meetings/${meeting.id}/insights`)
+        .then((data) => { if (active) setInsights(data); })
+        .catch(() => {});
+    };
+    load();
+    const interval = window.setInterval(load, 20000);
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+    };
   }, [panel, isModerator, meeting.id]);
 
   useEffect(() => {
@@ -698,14 +717,14 @@ export function RoomUI({ roomToken, realtime, prefs, onLeave, onSwitchMedia, bre
         {panel && (
           <aside className="room-side">
             <div className="side-head">
-              <strong>{panel === 'chat' ? 'Meeting chat' : panel === 'people' ? 'People' : panel === 'polls' ? 'Polls' : 'Q&A'}</strong>
+              <strong>{panel === 'chat' ? 'Meeting chat' : panel === 'people' ? 'People' : panel === 'polls' ? 'Polls' : panel === 'pulse' ? 'Live intelligence' : 'Q&A'}</strong>
               <button type="button" className="side-close" onClick={() => setPanel(null)}><X size={16} /></button>
             </div>
             <div className="side-tabs">
-              {(['chat', 'people', 'polls', 'qa'] as Panel[]).map((item) => (
+              {((isModerator ? ['chat', 'people', 'polls', 'qa', 'pulse'] : ['chat', 'people', 'polls', 'qa']) as Panel[]).map((item) => (
                 <button key={item} type="button" className={`side-tab${panel === item ? ' active' : ''}`} onClick={() => setPanel(item)}>
-                  {item === 'chat' ? <MessageSquare size={11} /> : item === 'people' ? <Users size={11} /> : item === 'polls' ? <BarChart3 size={11} /> : <CircleHelp size={11} />}
-                  {item === 'chat' ? 'Chat' : item === 'people' ? `People ${participants.length}` : item === 'polls' ? 'Polls' : 'Q&A'}
+                  {item === 'chat' ? <MessageSquare size={11} /> : item === 'people' ? <Users size={11} /> : item === 'polls' ? <BarChart3 size={11} /> : item === 'pulse' ? <BrainCircuit size={11} /> : <CircleHelp size={11} />}
+                  {item === 'chat' ? 'Chat' : item === 'people' ? `People ${participants.length}` : item === 'polls' ? 'Polls' : item === 'pulse' ? 'Pulse' : 'Q&A'}
                 </button>
               ))}
             </div>
@@ -796,6 +815,26 @@ export function RoomUI({ roomToken, realtime, prefs, onLeave, onSwitchMedia, bre
               )}
               {panel === 'qa' && (
                 <QaPanel questions={questions} isModerator={isModerator} onAsk={askQuestion} onUpvote={upvoteQuestion} onAnswer={answerQuestion} />
+              )}
+              {panel === 'pulse' && (
+                <div className="pulse-panel">
+                  {!insights ? <div className="side-empty"><BrainCircuit size={24} /><div>Listening for signal…</div></div> : (
+                    <>
+                      <div className="pulse-score">
+                        <div className="pulse-score-ring" style={{ background: `conic-gradient(#14b8a6 ${insights.stats.engagement * 3.6}deg, #e7eef5 0deg)` }}>
+                          <span>{insights.stats.engagement}</span>
+                        </div>
+                        <div><strong>Room pulse</strong><p>{insights.confidence} confidence · {insights.stats.words} words captured</p></div>
+                      </div>
+                      <p className="pulse-summary">{insights.summary}</p>
+                      <div className="pulse-section"><h4><Users size={11} /> Talk time</h4>{insights.talk_time.length ? insights.talk_time.slice(0, 5).map((speaker) => <div className="pulse-bar" key={speaker.name}><span>{speaker.name}</span><i><b style={{ width: `${speaker.percent}%` }} /></i><em>{speaker.percent}%</em></div>) : <p className="pulse-muted">Turn on CC to measure talk time.</p>}</div>
+                      <div className="pulse-section"><h4><CheckCircle2 size={11} /> Action items · {insights.action_items.length}</h4>{insights.action_items.length ? insights.action_items.slice(0, 4).map((item, index) => <p className="pulse-line" key={index}>{item.text}</p>) : <p className="pulse-muted">No action items detected yet.</p>}</div>
+                      <div className="pulse-section"><h4><HelpCircle size={11} /> Open questions · {insights.questions.length}</h4>{insights.questions.length ? insights.questions.slice(0, 3).map((item, index) => <p className="pulse-line" key={index}>{item.text}</p>) : <p className="pulse-muted">No questions captured yet.</p>}</div>
+                      <div className="pulse-section"><h4><Lightbulb size={11} /> Themes</h4><div className="pulse-topics">{insights.topics.slice(0, 6).map((topic) => <span key={topic.term}>{topic.term}</span>)}</div></div>
+                      <Link className="btn btn-soft btn-sm btn-block" to={`/meetings/${meeting.id}/intelligence`}><Sparkles size={13} /> Open full intelligence</Link>
+                    </>
+                  )}
+                </div>
               )}
             </div>
             {panel === 'chat' && (

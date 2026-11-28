@@ -7,6 +7,7 @@ use ItaMeet\Controllers\AuthController;
 use ItaMeet\Controllers\ChatController;
 use ItaMeet\Controllers\ConfigController;
 use ItaMeet\Controllers\FileController;
+use ItaMeet\Controllers\IntelligenceController;
 use ItaMeet\Controllers\MeetingController;
 use ItaMeet\Controllers\PollController;
 use ItaMeet\Controllers\QuestionController;
@@ -68,6 +69,9 @@ $router->add('GET', '/api/meetings/{id}/questions', static fn (array $p) => Ques
 $router->add('GET', '/api/meetings/{id}/attendance', static fn (array $p) => AttendanceController::index($p));
 $router->add('GET', '/api/meetings/{id}/attendance.csv', static fn (array $p) => AttendanceController::csv($p));
 $router->add('GET', '/api/meetings/{id}/transcript', static fn (array $p) => AttendanceController::transcript($p));
+$router->add('GET', '/api/meetings/{id}/insights', static fn (array $p) => IntelligenceController::index($p));
+$router->add('GET', '/api/meetings/{id}/insights.md', static fn (array $p) => IntelligenceController::markdown($p));
+$router->add('POST', '/api/meetings/{id}/insights/email', static fn (array $p) => IntelligenceController::email($p));
 
 $router->add('GET', '/api/files/avatar/{userId}', static fn (array $p) => FileController::avatarImage($p));
 $router->add('GET', '/api/files/{id}', static fn (array $p) => FileController::download($p));

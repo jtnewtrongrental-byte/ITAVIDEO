@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, CalendarClock, CheckCircle2, FileVideo2, Mic2, MonitorUp, MousePointer2, ShieldCheck, Sparkles, Users, Video } from 'lucide-react';
+import { ArrowRight, BrainCircuit, CalendarClock, CheckCircle2, FileVideo2, Gauge, ListChecks, Mic2, MonitorUp, MousePointer2, ShieldCheck, Sparkles, Users, Video } from 'lucide-react';
 import { Logo } from '../components/Logo';
 import { useAuthStore } from '../stores/auth';
 
@@ -30,6 +30,7 @@ export function LandingPage() {
         <Logo />
         <div className="nav-links">
           <a href="#features">Features</a>
+          <a href="#intelligence">Intelligence</a>
           <a href="#how">How it works</a>
           <a href="#security">Security</a>
         </div>
@@ -99,6 +100,37 @@ export function LandingPage() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section className="section intel-showcase" id="intelligence">
+        <div className="intel-showcase-copy">
+          <span className="eyebrow"><BrainCircuit size={12} /> after the meeting</span>
+          <h2>The room remembers what matters.</h2>
+          <p>Turn on live captions and ITA Meet turns the conversation into a clear, private intelligence report — no audio leaves your server, no external AI bill, no blank page after the call.</p>
+          <div className="intel-showcase-list">
+            <div><span><CheckCircle2 size={14} /></span><div><strong>Summary you can send</strong><small>The decisions, themes, and context in one readable brief.</small></div></div>
+            <div><span><ListChecks size={14} /></span><div><strong>Action items with owners</strong><small>Follow-through is extracted from the words people actually used.</small></div></div>
+            <div><span><Gauge size={14} /></span><div><strong>Room pulse</strong><small>Talk-time balance, interaction, and sentiment signals while you meet.</small></div></div>
+          </div>
+          <Link to={user ? '/dashboard' : '/register'} className="btn btn-primary">Explore the workspace <ArrowRight size={15} /></Link>
+        </div>
+        <div className="intel-showcase-visual" aria-hidden="true">
+          <div className="intel-mock">
+            <div className="intel-mock-top"><span><BrainCircuit size={14} /> Meeting intelligence</span><span className="badge">local · private</span></div>
+            <div className="intel-mock-hero">
+              <div className="intel-mock-ring"><span>82</span><small>pulse</small></div>
+              <div><strong>Product strategy sync</strong><p>We decided to launch the intelligence experience first, then the mobile polish.</p></div>
+            </div>
+            <div className="intel-mock-stats"><span><strong>12</strong><small>moments</small></span><span><strong>4</strong><small>actions</small></span><span><strong>2</strong><small>decisions</small></span></div>
+            <div className="intel-mock-bars">
+              <div><span>Amelia</span><i><b style={{ width: '64%' }} /></i><em>64%</em></div>
+              <div><span>Jonas</span><i><b style={{ width: '36%' }} /></i><em>36%</em></div>
+            </div>
+            <div className="intel-mock-action"><span className="intel-mock-check" /> Send the onboarding copy by Friday <small>Amelia</small></div>
+            <div className="intel-mock-action"><span className="intel-mock-check" /> Schedule the mobile review <small>Jonas</small></div>
+            <div className="intel-mock-topics"><span>launch</span><span>pricing</span><span>mobile</span><span>walkthrough</span></div>
+          </div>
         </div>
       </section>
 

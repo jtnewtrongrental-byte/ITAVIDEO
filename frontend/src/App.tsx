@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { appBase } from './lib/config';
 import { useAuthStore } from './stores/auth';
 import { Toaster } from './components/Toaster';
+import { CommandPalette } from './components/CommandPalette';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
@@ -12,6 +13,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { JoinPage } from './pages/JoinPage';
 import { MeetingEntryPage } from './pages/MeetingEntryPage';
 import { MeetingDetailsPage } from './pages/MeetingDetailsPage';
+import { IntelligencePage } from './pages/IntelligencePage';
 import { RecordingsPage } from './pages/RecordingsPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { AdminPage } from './pages/AdminPage';
@@ -67,12 +69,14 @@ export function App() {
         <Route path="/join" element={<JoinPage />} />
         <Route path="/meeting/:code" element={<MeetingEntryPage />} />
         <Route path="/meetings/:id" element={<RequireAuth><MeetingDetailsPage /></RequireAuth>} />
+        <Route path="/meetings/:id/intelligence" element={<RequireAuth><IntelligencePage /></RequireAuth>} />
         <Route path="/dashboard" element={<RequireAuth><DashboardPage /></RequireAuth>} />
         <Route path="/recordings" element={<RequireAuth><RecordingsPage /></RequireAuth>} />
         <Route path="/settings" element={<RequireAuth><SettingsPage /></RequireAuth>} />
         <Route path="/admin" element={<RequireAdmin><AdminPage /></RequireAdmin>} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <CommandPalette />
       <Toaster />
     </BrowserRouter>
   );
